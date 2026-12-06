@@ -53,7 +53,7 @@ IoC（控制反转）是面向对象编程中的一种设计思想，通过DI（
 > 与自动加载区别：自动加载解决“类文件怎么加载”，IoC 解决“对象及其依赖怎么创建、管理和注入”
 
 ### Laravel的IoC实践
-Laravel设计了服务容器、服务提供者和服务的概念来实践IoC思想，下面通过依赖注入的执行流程，理解这三个概念之间的关系
+Laravel通过服务容器、服务提供者对服务（依赖）进行注入，以实践IoC思想，下面通过依赖注入的执行流程，理解这三个概念之间的关系
 ```text
 UserController（消费者）
       │
@@ -68,19 +68,36 @@ Service Container ← Service Provider
 注入到 UserController
 ```
 ### 声明依赖
-即告诉服务容器，我需要谁，Laravel中依赖通过函数的参数进行声明，主要分两种情况
+即告诉服务容器，我需要谁，Laravel中依赖通过在函数参数中进行类型声明来注入，主要分两种情况
 ```php
 class UserController{
-    // ① 构造函数参数声明依赖
+    // ① 构造函数参数声明依赖，整个对象可用
     public function __construct(UserService $service){
         $this->service = $service;
     }
-    // ② 普通方法参数声明依赖
+    // ② 普通方法参数声明依赖，只有该方法可用
     public function show(UserRepository $repository){
         return $repository->find(1);
     }
 }
 ```
+
+除了抽象类和接口以外，具体类或者没有其他依赖的类，都无需用户手动向服务容器注册，服务容器可以自行管理；但如注入的是抽象类和接口类，服务容器无法判断应该实例化哪个具体类。由此需要用户手动到服务提供者中进行手动注册
+```php
+class AppServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->app->bind(
+            // 当用户注入以下抽象类或接口时
+            PaymentInterface::class,
+            // 返回以下具体类的实例（对象）
+            AlipayService::class,
+        );
+    }
+}
+```
+
 ### 依赖解析与反射、反射
 依赖解析（厘清依赖关系，实例化依赖的过程）：通过递归找出需要注入的依赖的依赖（过错：通过反射向下依次查找当前依赖中是否还存在其他依赖，直至找到的依赖不在有其他依赖为止，然后从最底层的依赖依次实例化，再逐层往上上注入），直至将调用处需要的目标依赖（最顶层的依赖）实例化出来
 > 反射是PHP提供的探查代码结构的API，是依赖解析的工具，递归是依赖解析的方法
