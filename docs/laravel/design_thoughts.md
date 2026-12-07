@@ -55,17 +55,22 @@ IoC（控制反转）是面向对象编程中的一种设计思想，通过DI（
 ### Laravel的IoC实践
 Laravel通过服务容器、服务提供者对服务（依赖）进行注入，以实践IoC思想，下面通过依赖注入的执行流程，理解这三个概念之间的关系
 ```text
-UserController（消费者）
+OrderController（消费者）
       │
-      │ 声明依赖 UserService
+      │ 声明依赖 OrderService
       ↓
 Service Container ← Service Provider
       │
-      ├── 找到 UserService 服务
-      ├── 解析 UserService 的依赖
-      ├── 创建 UserService 对象
+      ├── 找到 OrderService 服务
+      ├── 解析 OrderService 的依赖
+      │       │
+      │       ├── PaymentService（支付服务）
+      │       │
+      │       └── OrderRepository（订单数据仓库）
+      │
+      ├── 创建 OrderService 对象
       ↓
-注入到 UserController
+注入到 OrderController
 ```
 ### 声明依赖
 即告诉服务容器，我需要谁，Laravel中依赖通过在函数参数中进行类型声明来注入，主要分两种情况
