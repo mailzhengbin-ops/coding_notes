@@ -75,18 +75,22 @@ Service Container ← Service Provider
 ### 声明依赖
 即告诉服务容器，我需要谁，Laravel中依赖通过在函数参数中进行类型声明来注入，主要分两种情况
 ```php
-class UserController{
-    // ① 构造函数参数声明依赖，整个对象可用
-    public function __construct(UserService $service){
-        $this->service = $service;
-    }
-    // ② 普通方法参数声明依赖，只有该方法可用
-    public function show(UserRepository $repository){
+class UserController extends Controller
+{
+    // ① 构造函数注入：
+    // 整个控制器实例都可以使用
+    public function __construct(
+        private UserService $service
+    ) {}
+
+    // ② 方法注入：
+    // 只有该方法可以使用
+    public function show(UserRepository $repository)
+    {
         return $repository->find(1);
     }
 }
 ```
-
 除了抽象类和接口以外，具体类或者没有其他依赖的类，都无需用户手动向服务容器注册，服务容器可以自行管理；但如注入的是抽象类和接口类，服务容器无法判断应该实例化哪个具体类。由此需要用户手动到服务提供者中进行手动注册
 ```php
 class AppServiceProvider extends ServiceProvider
