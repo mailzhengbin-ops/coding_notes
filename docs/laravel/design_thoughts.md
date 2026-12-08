@@ -91,6 +91,9 @@ class UserController extends Controller
     }
 }
 ```
+问：哪些类（依赖）不能被服务容器自动注入呢？
+答：服务容器不能确定如何创建这个类的对象的类，具体包括Interface和Abstract Class，单例绑定的类
+
 除了抽象类和接口以外，具体类或者没有其他依赖的类，都无需用户手动向服务容器注册，服务容器可以自行管理；但如注入的是抽象类和接口类，服务容器无法判断应该实例化哪个具体类。由此需要用户手动到服务提供者中进行手动注册
 ```php
 class AppServiceProvider extends ServiceProvider
