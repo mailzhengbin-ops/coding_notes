@@ -160,25 +160,17 @@ public function register(): void{
 }
 ```
 
-## 文件组织结构
+## 三层架构
+Laravel的三层架构通过Controller Action Service Model表现
+| 架构层 | 主要职责 |
+|---|---|
+| 表现层 Controller | 处理 HTTP 请求、协调业务、返回响应 |
+| 业务逻辑层 Service/Action | 复杂业务逻辑 |
+| 数据访问层 Model | 数据访问、持久化操作 |
+
+
 
 Laravel遵循面向对象的设计理念，通常一个文件就是一个类，这些类文件是按照职责进行划分的，这使得文件结构清晰、降低耦合、便于维护
-| 类文件 | 主要职责 |
-|---|---|
-| Controller | 处理 HTTP 请求、协调业务、返回响应 |
-| Request | 请求数据验证 |
-| Model | 数据模型、数据库相关操作 |
-| Service | 复杂业务逻辑 |
-| Repository | 数据访问、持久化操作 |
-| Middleware | 请求/响应的中间处理 |
-| Job | 异步/队列任务 |
-| Event | 表示某个事件已经发生 |
-| Listener | 处理事件 |
-| Policy | 权限/授权判断 |
-| Notification | 通知逻辑 |
-| Resource | API 响应数据转换 |
-| Rule | 自定义验证规则 |
-| Exception | 异常处理 |
 
 ### 服务（类）
 真正干活的类
