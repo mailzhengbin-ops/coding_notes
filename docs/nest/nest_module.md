@@ -1,33 +1,13 @@
-# 设计思想
-## 模块化结构
-不同于Laravel的文件组织形式，在Nest中的文件采用模块来分类
-> 例如，一个用户模块的文件组织是这样的
-
-```md
-user/
-├── user.module.ts
-├── user.controller.ts
-├── user.service.ts
-├── user.repository.ts
-├── dto/
-│   ├── create-user.dto.ts
-│   └── update-user.dto.ts
-└── entities/
-    └── user.entity.ts
-```
-### user.module.ts
-:::tabs
-
-== tab npm
-
-```bash
-npm install
-```
-
-== tab pnpm
-
-```bash
-pnpm install
-```
-
-:::
+## 个人资料卡
++ 头像
++ 昵称
++ 账号与密码（打开后可以修改）
++ 退出登录
+## 基础设置
++ 主题背景
++ 消息通知
+## 关于本站
++ 网站介绍
++ 版本信息
++ 更新日志
++ 意见反馈
