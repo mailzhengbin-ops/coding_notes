@@ -1,5 +1,11 @@
 # 设计思想
 ## 请求生命周期
+| 工具 | 功能 |
+|---|---|
+| Laravel Pint | PHP 代码格式化，统一代码风格 |
+| PHPStan | PHP 静态分析，检查类型错误和潜在问题 |
+| Larastan | 增强 PHPStan 对 Laravel 的静态分析能力 |
+| Pest | PHP 自动化测试，验证业务功能 |
 ```text
 Nginx/Apache
     ↓定向到
