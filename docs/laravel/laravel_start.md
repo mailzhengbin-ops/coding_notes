@@ -4,8 +4,8 @@
 | 类别 | 工具 | 配置文件 | 主要用途 |
 |---|---|---|---|
 | 测试 | Pest / PHPUnit | `phpunit.xml` | 编写和执行自动化测试，验证功能是否符合预期。 |
-| 静态检查 | PHPStan / Larastan | `phpstan.neon` | 分析代码中的类型错误、潜在缺陷、未定义方法及空值访问等问题。 |
-| 代码格式化 | Laravel Pint | `pint.json` | 自动格式化 PHP 代码，统一代码风格、缩进、空格及引号等规范。 |
+| 静态检查 | PHPStan / Larastan | `phpstan.neon` | 分析类型错误、潜在缺陷、未定义方法及空值访问等问题。 |
+| 代码格式化 | Laravel Pint | `pint.json` | 自动格式化 PHP 代码，统一缩进、空格、引号等代码风格。 |
 
 ### 常用命令
 
