@@ -22,24 +22,24 @@ class ImportDeckJob implements ShouldQueue
 ```
 ### 2. 分发Job
 ```php
-use App\Jobs\ImportDeckJob;
+// DeckController.php
 
-// 分发到默认队列
+// 分发到默认（default）队列
 ImportDeckJob::dispatch();
 
-// 分发到 imports 队列
+// 或分发到 imports 队列
 ImportDeckJob::dispatch()->onQueue('imports');
 ```
 
 ### 1. 启动worker处理队列任务
 ```php
-# 处理默认队列
+# 处理默认（default）队列
 php artisan queue:work
 
 # 处理 imports 队列
 php artisan queue:work redis --queue=imports
 
-# 同时监听多个队列
+# 按照优先级处理多个队列
 php artisan queue:work redis --queue=high,imports,default
 ```
 ### jobs处理失败
