@@ -67,6 +67,22 @@ php artisan queue:work redis --queue=high,imports,default
 
 **注意：** 以上命令只删除数据库中的失败任务记录，不会删除 Job 类文件或正常队列任务。
 
+### Supervisor
+```bash
+[program:laravel-worker]
+process_name=%(program_name)s_%(process_num)02d
+command=php /home/forge/app.com/artisan queue:work --sleep=3 --tries=3 --max-time=3600
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+user=forge
+numprocs=8
+redirect_stderr=true
+stdout_logfile=/home/forge/app.com/worker.log
+stopwaitsecs=3600
+```
+
 ## 改用FrankenPHP
 PHP-FPM不将Laravel应用常驻内存，每次请求都要重启应用，这会导致执行效率低下，因此在必要时更换更高性能的应用服务器是一个更好的选择
 
