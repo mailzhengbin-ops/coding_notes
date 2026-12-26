@@ -13,11 +13,20 @@ Job、Queue、Worker
 ```php
 // ImportDeck.php
 
-class ImportDeckJob implements ShouldQueue
-{
-    public function handle(DeckImportService $service): void
-    {
-        // 执行卡组导入逻辑：解析并校验文件，创建卡组、子卡组及卡片，完成数据导入。
+class ImportDeck implements ShouldQueue {
+    use Queueable;
+
+    public function __construct(
+        // 接收任务所需的数据
+    ) {}
+
+    //
+    public function handle(): void {
+        // 执行卡组导入逻辑
+    }
+    
+    public function failed(?Throwable $exception): void {
+        // 记录失败原因、通知用户等
     }
 }
 ```
