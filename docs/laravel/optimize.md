@@ -27,10 +27,12 @@ class ImportDeck implements ShouldQueue {
 
     // worker处理此job时执行
     public function failed(?Throwable $exception): void {
-        // 记录失败原因、通知用户等
+        // 向用户发送任务失败通知等...
     }
 }
 ```
+> $exception 会根据Job的不同失败原因，接收对应的异常对象，以便后续处理
+
 ### 2. 分发Job
 ```php
 // DeckController.php
@@ -53,9 +55,9 @@ php artisan queue:work redis --queue=imports
 # 使用 Redis 连接，按优先顺序处理多个队列
 php artisan queue:work redis --queue=high,imports,default
 ```
-### jobs处理失败
-异步任务（job）的尝试次数超过此限制后，将被插入到`failed_jobs`数据库表（该表随应用创建）中。
-> 同步分派的失败任务不会被存储到此表中，它们的异常将由应用程序立即处理。
+### Job 处理失败
+异步任务（job）的尝试次数超过此限制后，将被插入到`failed_jobs`数据库表（该表随应用创建，用于记录执行失败的队列任务）。
+> 注意：同步分派的失败任务不会被存储到此表中，它们的异常将由应用程序立即处理。
 
 ## 改用FrankenPHP
 PHP-FPM不将Laravel应用常驻内存，每次请求都要重启应用，这会导致执行效率低下，因此在必要时更换更高性能的应用服务器是一个更好的选择
