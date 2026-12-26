@@ -20,11 +20,12 @@ class ImportDeck implements ShouldQueue {
         // 接收任务所需的数据
     ) {}
 
-    //
+    // Worker从队列中取出Job执行
     public function handle(): void {
         // 执行卡组导入逻辑
     }
-    
+
+    // worker处理此job时执行
     public function failed(?Throwable $exception): void {
         // 记录失败原因、通知用户等
     }
