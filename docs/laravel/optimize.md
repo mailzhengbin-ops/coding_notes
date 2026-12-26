@@ -59,6 +59,14 @@ php artisan queue:work redis --queue=high,imports,default
 异步任务（job）的尝试次数超过此限制后，将被插入到`failed_jobs`数据库表（该表随应用创建，用于记录执行失败的队列任务）。
 > 注意：同步分派的失败任务不会被存储到此表中，它们的异常将由应用程序立即处理。
 
+### 失败任务记录清理
+
+- `php artisan queue:flush`：删除 `failed_jobs` 表中的所有失败任务记录。
+- `php artisan queue:prune-failed`：删除超过默认 24 小时的失败任务记录。
+- `php artisan queue:prune-failed --hours=48`：删除超过 48 小时的失败任务记录。
+
+**注意：** 以上命令只删除数据库中的失败任务记录，不会删除 Job 类文件或正常队列任务。
+
 ## 改用FrankenPHP
 PHP-FPM不将Laravel应用常驻内存，每次请求都要重启应用，这会导致执行效率低下，因此在必要时更换更高性能的应用服务器是一个更好的选择
 
