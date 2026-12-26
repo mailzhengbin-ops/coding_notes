@@ -4,9 +4,10 @@
 Job、Queue、Worker
 | 概念 | 职责 |
 |---|---|
-| Job（任务） | 定义具体要执行的工作，会被分发到指定Queue中 |
-| Queue（队列） | 存放待执行的Job的“通道”（可以使用Redis作为这个通道），不同Queue用不同队列名区分 |
-| Worker（工作进程） | 从Queue中获取Job并执行 |
+| Connection（连接） | 定义队列的驱动器，例如 Database、Redis |
+| Job（任务） | 定义具体要执行的工作，会被分发到指定 Queue 中 |
+| Queue（队列） | 存放待执行 Job 的逻辑通道，不同 Queue 使用不同队列名称区分 |
+| Worker（工作进程） | 从指定的 Queue 中获取 Job 并执行 |
 
 ### 1.创建Job
 ```php
@@ -33,13 +34,13 @@ ImportDeckJob::dispatch()->onQueue('imports');
 
 ### 1. 启动worker处理队列任务
 ```php
-# 处理默认（default）队列
+# 使用默认连接，处理 default 队列
 php artisan queue:work
 
-# 处理 imports 队列
+# 使用 Redis 连接，处理 imports 队列
 php artisan queue:work redis --queue=imports
 
-# 按照优先级处理多个队列
+# 使用 Redis 连接，按优先顺序处理多个队列
 php artisan queue:work redis --queue=high,imports,default
 ```
 ### jobs处理失败
