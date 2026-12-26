@@ -8,21 +8,15 @@ Job、Queue、Worker
 | Queue（队列） | 存放待执行的Job的“通道”（可以使用Redis作为这个通道），不同Queue用不同队列名区分 |
 | Worker（工作进程） | 从Queue中获取Job并执行 |
 
-### 1. 创建Job
+### 1.创建Job
 ```php
-<?php
-
-namespace App\Jobs;
-
-use App\Services\DeckImportService;
-use Illuminate\Contracts\Queue\ShouldQueue;
+// ImportDeck.php
 
 class ImportDeckJob implements ShouldQueue
 {
     public function handle(DeckImportService $service): void
     {
-        // 执行卡组导入逻辑
-        解析并校验文件，创建卡组、子卡组及卡         片，完成数据导入。
+        // 执行卡组导入逻辑：解析并校验文件，创建卡组、子卡组及卡片，完成数据导入。
     }
 }
 ```
