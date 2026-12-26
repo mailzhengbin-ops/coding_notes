@@ -145,6 +145,22 @@ chmod -R 775 storage bootstrap/cache
 ```bash
 php artisan storage:link
 ```
+### 启动队列 worker
+如果应用使用了消息队列，还需要确定启动worker
+```php
+// 处理默认队列
+php artisan queue:work
+
+// 处理 imports 队列
+php artisan queue:work redis --queue=imports
+
+// 同时监听多个队列
+php artisan queue:work redis --queue=high,imports,default
+```
+每次更新代码后需要重启队列
+```php
+php artisan queue:restart
+```
 ### 3.7 验证部署
 ```bash
 php artisan about
