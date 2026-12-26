@@ -15,6 +15,7 @@ class ImportDeckJob implements ShouldQueue
     public function handle(DeckImportService $service): void
     {
         // 执行卡组导入逻辑
+        解析并校验文件，创建卡组、子卡组及卡         片，完成数据导入。
     }
 }
 ```
