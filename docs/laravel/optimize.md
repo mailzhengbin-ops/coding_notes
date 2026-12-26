@@ -33,7 +33,7 @@ ImportDeckJob::dispatch()->onQueue('imports');
 ```
 
 ### 1. 启动worker处理队列任务
-```php
+```bash
 # 使用默认连接，处理 default 队列
 php artisan queue:work
 
