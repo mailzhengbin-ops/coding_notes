@@ -1,6 +1,12 @@
 # 性能优化
 以下项目只是对Laravel的性能优化，不是必须项，过度追求只会导致项目更加复杂，根据项目需要合理配置
 ## 消息队列
+| 概念 | 职责 | 关系 |
+|---|---|---|
+| Job（任务） | 定义具体要执行的工作 | 被分发到 Queue |
+| Queue（队列） | 存放等待执行的 Job | 接收 Job，等待 Worker 获取 |
+| Worker（工作进程） | 获取并执行 Job | 按配置监听指定的 Queue |
+
 ### 1. 创建Job
 ```php
 <?php
@@ -41,6 +47,9 @@ php artisan queue:work redis --queue=imports
 # 同时监听多个队列
 php artisan queue:work redis --queue=high,imports,default
 ```
+### jobs处理失败
+异步任务（job）的尝试次数超过此限制后，将被插入到`failed_jobs`数据库表（该表随应用创建）中。
+> 同步分派的失败任务不会被存储到此表中，它们的异常将由应用程序立即处理。
 
 ## 改用FrankenPHP
 PHP-FPM不将Laravel应用常驻内存，每次请求都要重启应用，这会导致执行效率低下，因此在必要时更换更高性能的应用服务器是一个更好的选择
