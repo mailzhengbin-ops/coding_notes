@@ -1,5 +1,45 @@
 # 性能优化
 以下项目只是对Laravel的性能优化，不是必须项，过度追求只会导致项目更加复杂，根据项目需要合理配置
+## 消息队列
+### 1. 创建Job
+```php
+<?php
+
+namespace App\Jobs;
+
+use App\Services\DeckImportService;
+use Illuminate\Contracts\Queue\ShouldQueue;
+
+class ImportDeckJob implements ShouldQueue
+{
+    public function handle(DeckImportService $service): void
+    {
+        // 执行卡组导入逻辑
+    }
+}
+```
+### 2. 分发Job
+```php
+use App\Jobs\ImportDeckJob;
+
+// 分发到默认队列
+ImportDeckJob::dispatch();
+
+// 分发到 imports 队列
+ImportDeckJob::dispatch()->onQueue('imports');
+```
+
+### 1. 启动worker处理队列任务
+```php
+use App\Jobs\ImportDeckJob;
+
+// 分发到默认队列
+ImportDeckJob::dispatch();
+
+// 分发到 imports 队列
+ImportDeckJob::dispatch()->onQueue('imports');
+```
+
 ## 改用FrankenPHP
 PHP-FPM不将Laravel应用常驻内存，每次请求都要重启应用，这会导致执行效率低下，因此在必要时更换更高性能的应用服务器是一个更好的选择
 
