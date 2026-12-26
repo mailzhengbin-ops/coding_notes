@@ -32,13 +32,14 @@ ImportDeckJob::dispatch()->onQueue('imports');
 
 ### 1. 启动worker处理队列任务
 ```php
-use App\Jobs\ImportDeckJob;
+# 处理默认队列
+php artisan queue:work
 
-// 分发到默认队列
-ImportDeckJob::dispatch();
+# 处理 imports 队列
+php artisan queue:work redis --queue=imports
 
-// 分发到 imports 队列
-ImportDeckJob::dispatch()->onQueue('imports');
+# 同时监听多个队列
+php artisan queue:work redis --queue=high,imports,default
 ```
 
 ## 改用FrankenPHP
