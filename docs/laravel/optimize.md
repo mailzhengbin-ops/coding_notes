@@ -17,12 +17,14 @@ class ImportDeck implements ShouldQueue {
     use Queueable;
 
     public function __construct(
-        // 接收任务所需的数据
+        // 接收Job所需的数据
+        public User $user,
+        public string $content
     ) {}
 
     // 当Worker从队列中取出该Job时执行
     public function handle(DeckImportService $service): void {
-        // 执行卡组导入逻辑：解析、校验、创建
+        // 调用卡组导入服务执行卡组导入
             $deck = $service->importFor($this->user, $this->content);
         // 导入完成后，可以触发事件
         DeckImported::dispatch($deck);
