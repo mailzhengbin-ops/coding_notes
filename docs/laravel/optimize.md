@@ -25,7 +25,7 @@ class ImportDeck implements ShouldQueue {
     // 当Worker从队列中取出该Job时执行
     public function handle(DeckImportService $service): void {
         // 调用卡组导入服务执行卡组导入
-            $deck = $service->importFor($this->user, $this->content);
+        $deck = $service->importFor($this->user, $this->content);
         // 导入完成后，可以触发事件
         DeckImported::dispatch($deck);
     }
