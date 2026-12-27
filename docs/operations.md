@@ -56,7 +56,7 @@ docs/
 
 # RBAC
 
-系统采用 RBAC（Role-Based Access Control）模型管理用户权限，并结合资源归属规则进行授权判断。用户分类用于区分不同业务权益，不属于 RBAC 角色。
+系统采用 RBAC（Role-Based Access Control）用户角色与权限，并结合资源归属规则进行授权判断。用户分类用于区分不同业务权益，不属于 RBAC 角色。
 
 ## 1. 认证、角色与用户身份
 
