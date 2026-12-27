@@ -20,9 +20,12 @@ class ImportDeck implements ShouldQueue {
         // 接收任务所需的数据
     ) {}
 
-    // Worker从队列中取出Job执行
+    // Worker从队列中取出Job时执行
     public function handle(): void {
-        // 执行卡组导入逻辑
+        // 执行卡组导入逻辑：解析、校验、创建
+
+        // 执行完成后可以触发事件
+        DeckImported::dispatch($deck);
     }
 
     // worker处理此job时执行
