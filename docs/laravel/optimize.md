@@ -83,7 +83,15 @@ stdout_logfile=/home/forge/app.com/worker.log
 stopwaitsecs=3600
 ```
 
-## 事件记住
+## Event 和 Listener
+如果您的监听器将执行耗时较长的任务，例如发送电子邮件或发起 HTTP 请求，那么使用监听器队列会很有帮助
+| 对比 | Job | Listener |
+|---|---|---|
+| 触发方式 | Controller / Service 主动分发 | Event 触发 |
+| 执行方式 | Queue Worker（加入队列时） | 当前请求进程或 Queue Worker |
+| 是否加入队列 | 可以加入队列，也可以同步执行 | 可以加入队列，也可以同步执行 |
+| 核心用途 | 执行独立任务 | 响应事件并执行后续操作 |
+
 Events 决定发生某个事件后触发哪些监听器（Listener），Queues 决定将哪些任务（Job 或 Listener）放到后台异步执行。
 
 Listener 关联一个 Event，但一个 Event 可以关联多个 Listener。
