@@ -85,21 +85,25 @@ docs/
 
 ## 2. 权限
 ### 2.1 权限点
-权限点分为游客访问规则、操作权限点（Permission，由RBAC 角色控制）和功能权益点（Entitlement，由用户分类`Sponsor`和`Regular`控制）
 
-### 权限点分类
-
-| 类型 | 控制主体 |
+权限点分类
+| 权限点分类 | 控制主体 |
 |---|---|
 | 游客访问规则（Guest Access Rules） | `Guest` |
 | 操作权限点（Permission） | `User`、`Admin` |
 | 功能权益点（Entitlement） | `Regular`、`Sponsor` |
 
+权限标识：采用 `module.action` 命名方式。
 
+#### 2.1.1 游客访问规则（Guest Access Rules）
+暂未定义
 
+#### 2.1.2 操作权限点（Permission）
+| 权限名称 | 权限标识 | 作用域 | 权限说明 |
+|---|---|---|---|
+| 待定义 | 待定义 | 待定义 | 待定义 |
 
-权限标识采用 `module.action` 命名方式。
-
+#### 2.1.3 功能权限点（Entitlement）
 | 权限名称 | 权限标识 | 作用域 | 权限说明 |
 |---|---|---|---|
 | 待定义 | 待定义 | 待定义 | 待定义 |
