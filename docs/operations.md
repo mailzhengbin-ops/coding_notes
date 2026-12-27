@@ -86,7 +86,11 @@ docs/
 ## 2. 权限
 ### 2.1 权限点
 权限点分为游客访问规则、操作权限点（Permission，由RBAC 角色控制）和功能权益点（Entitlement，由用户分类`Sponsor`和`Regular`控制）
-
+类型 | 控制主体 | 说明 |
+|---|---|---|
+| 游客访问规则（Guest Access Rules） | `Guest` | 定义未登录游客允许访问的页面和执行的操作。 |
+| 操作权限点（Permission） | `User`、`Admin` | 由 RBAC 角色分配，控制用户可以执行的操作。 |
+| 功能权益点（Entitlement） | `Regular`、`Sponsor` | 由用户分类分配，控制用户可以享受的功能和待遇。 |
 
 
 
