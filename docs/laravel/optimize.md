@@ -105,7 +105,31 @@ Event需要用dispatch分发（触发），被分发后其关联的全部listene
 DeckImported::dispatch($deck);
 ```
 
+### 定义 Event
+```php
+app/Events/DeckImported.php
+class DeckImported
+{
+    use Dispatchable, SerializesModels;
 
+    public function __construct(
+        public Deck $deck,
+    ) {}
+}
+```
+
+### 定义lisener
+```php
+// app/Listeners/SendImportNotification.php
+class SendImportNotification {
+    public function handle(DeckImported $event): void {
+        // 获取事件携带的卡组
+        $deck = $event->deck;
+
+        // 发送卡组导入成功通知
+    }
+}
+```
 Events 决定发生某个事件后触发哪些监听器（Listener），Queues 决定将哪些任务（Job 或 Listener）放到后台异步执行。
 
 Listener 关联一个 Event，但一个 Event 可以关联多个 Listener。
