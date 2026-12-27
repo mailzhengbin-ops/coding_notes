@@ -88,9 +88,18 @@ stopwaitsecs=3600
 | 对比 | Job | Listener |
 |---|---|---|
 | 触发方式 | Controller / Service 主动分发 | Event 触发 |
-| 执行方式 | Queue Worker（加入队列时） | 当前请求进程或 Queue Worker |
-| 是否加入队列 | 可以加入队列，也可以同步执行 | 可以加入队列，也可以同步执行 |
+| 执行方式 | Queue Worker（如果使用队列） | 同步执行或 Queue Worker |
+| 是否异步 | 实现 `ShouldQueue` 后异步 | 实现 `ShouldQueue` 后异步 |
 | 核心用途 | 执行独立任务 | 响应事件并执行后续操作 |
+
+Event需要用dispatch分发（触发），被分发后其关联的全部listener会被自动执行
+```php
+// Controller 或 Service 中
+
+// 卡组导入逻辑执行完成后
+DeckImported::dispatch($deck);
+```
+
 
 Events 决定发生某个事件后触发哪些监听器（Listener），Queues 决定将哪些任务（Job 或 Listener）放到后台异步执行。
 
