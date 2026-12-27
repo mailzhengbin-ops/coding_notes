@@ -40,13 +40,13 @@ class ImportDeck implements ShouldQueue {
 
 ### 2. 分发Job
 ```php
-// DeckController.php
+// Controllers/DeckController.php
 
 // 分发到默认（default）队列
-ImportDeckJob::dispatch();
+ImportDeck::dispatch($user, $content);
 
 // 或分发到 imports 队列
-ImportDeckJob::dispatch()->onQueue('imports');
+ImportDeck::dispatch($user, $content)->onQueue('imports');
 ```
 
 ### 1. 启动worker处理队列任务
