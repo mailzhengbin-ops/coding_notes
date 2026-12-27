@@ -26,7 +26,7 @@ class ImportDeck implements ShouldQueue {
     public function handle(DeckImportService $service): void {
         // 调用卡组导入服务执行卡组导入
         $deck = $service->importFor($this->user, $this->content);
-        // 导入完成后，可以触发事件
+        // 导入完成后，可以触发“卡组已导入”Even
         DeckImported::dispatch($deck);
     }
 
