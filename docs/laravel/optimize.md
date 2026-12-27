@@ -88,6 +88,9 @@ Events 决定发生某个事件后触发哪些监听器（Listener），Queues �
 
 Listener 关联一个 Event，但一个 Event 可以关联多个 Listener。
 
+同一个 Event 关联的多个 Listener 默认按顺序同步执行，只有实现 `ShouldQueue` 的 Listener 才会进入队列异步执行。
+
+
 
 ## 改用FrankenPHP
 PHP-FPM不将Laravel应用常驻内存，每次请求都要重启应用，这会导致执行效率低下，因此在必要时更换更高性能的应用服务器是一个更好的选择
