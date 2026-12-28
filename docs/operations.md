@@ -58,6 +58,8 @@ docs/
 
 系统采用 RBAC（Role-Based Access Control）管理角色与权限，并结合资源归属规则进行授权判断。
 
+Access Control Flow：User → Role → Permission → Resource
+
 ## 1. 角色与权限
 
 ### 1.1 认证状态
