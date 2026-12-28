@@ -120,7 +120,9 @@ class DeckImported
 }
 ```
 
-### 定义lisener
+### 绑定 Listener
+Listener 的作用是监听指定的 Event，并在事件发生时执行相应的业务逻辑。
+> Listener类可以通过实现 ShouldQueue 接口加入队列执行
 ```php
 // app/Listeners/SendImportNotification.php
 
