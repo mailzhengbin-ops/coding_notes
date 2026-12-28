@@ -138,7 +138,7 @@ class SendImportNotification implements ShouldQueue {
     }
     public function failed(DeckImported $event, Throwable $exception): void {
     // Listener 失败时执行
-}
+    }
 }
 ```
 Events 决定发生某个事件后触发哪些监听器（Listener），Queues 决定将哪些任务（Job 或 Listener）放到后台异步执行。
