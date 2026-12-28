@@ -1,34 +1,8 @@
-## 规范驱动开发（SDD）
-```text
-docs/
-├── README.md
-│
-├── product/
-│   ├── overview.md
-│   └── pages/
-│       ├── app/
-│       │   ├── homepage.md
-│       │   ├── deck-selection.md
-│       │   ├── statistics.md
-│       │   ├── mistake-book.md
-│       │   └── settings.md
-│       │
-│       └── admin/
-│           ├── dashboard.md
-│           ├── user-management.md
-│           ├── deck-management.md
-│           └── system-settings.md
-│
-└── domain/
-    ├── deck.md
-    ├── RBAC.md
-    └── recitation.md
-```
-
 # Product Overview
 
 ## 1. 产品简介
-​「自便」是一款自主、简洁的“卡片式”知识点抽背应用。先选卡，再抽背，记没记牢，一测便知。
+
+​「自便」是一款自主、简洁的卡片式知识点抽背应用。先选卡，再抽背，记没记牢，一测便知。
 
 ## 2. 产品定位
 
@@ -39,6 +13,7 @@ docs/
 | 产品目标 | 帮助用户检验知识掌握情况、发现薄弱知识点，并据此调整自身的背诵安排。 |
 
 ## 3. 设计理念
+
 **自主**：用户完全掌握学习主动权，可以自由选择背诵时间与内容。不采用间隔重复算法，不强制复习，不干预用户的日常学习安排。
 
 **简洁**：功能模块设计简洁明了，交互逻辑直观自然；移动端优先，兼顾跨平台体验，无需额外配置，访问网站即可使用。
@@ -233,10 +208,7 @@ docs/
 + 其他权益（陆续上新）
 
 ## 为什么需要赞助
-（默认为折叠状态）
-本应用由个人独立开发和维护，服务器及第三方 API 服务均需要持续投入。你的赞助将帮助分担运营成本，支持应用长期稳定运行。
-
-本站坚持核心功能永久免费，赞助完全自愿。支持项目的同时，还可获得额外专属权益。
+本应用由个人独立开发和维护，服务器及API服务均需要持续投入。您的赞助将帮助分担运营成本，支持应用长期稳定运行。
 
 ## 常见问题
 Accordion方式呈现
@@ -249,10 +221,9 @@ Accordion方式呈现
 
 ### 基础统计
 
-
 ### 近30天热力图
 + 3行10列布局
-+ 每一格代表每一天
++ 每一格代表一天
 + 每一格的颜色越深表示当天抽背的卡片越多
 
 
@@ -260,5 +231,33 @@ Accordion方式呈现
 背诵准确率：正确卡/已被卡
 
 自建笔记
+
+
+## 规范驱动开发（SDD）
+```text
+docs/
+├── README.md
+│
+├── product/
+│   ├── overview.md
+│   └── pages/
+│       ├── app/
+│       │   ├── homepage.md
+│       │   ├── deck-selection.md
+│       │   ├── statistics.md
+│       │   ├── mistake-book.md
+│       │   └── settings.md
+│       │
+│       └── admin/
+│           ├── dashboard.md
+│           ├── user-management.md
+│           ├── deck-management.md
+│           └── system-settings.md
+│
+└── domain/
+    ├── deck.md
+    ├── RBAC.md
+    └── recitation.md
+```
 
 
