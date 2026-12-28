@@ -126,7 +126,10 @@ Listener 的作用是监听指定的 Event，并在事件发生时执行相应�
 ```php
 // app/Listeners/SendImportNotification.php
 
-class SendImportNotification {
+#[Connection('sqs')]
+#[Queue('listeners')]
+#[Delay(60)]
+class SendImportNotification implements ShouldQueue {
     public function handle(DeckImported $event): void {
         // 获取事件携带的卡组
         $deck = $event->deck;
