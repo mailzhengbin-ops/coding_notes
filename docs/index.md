@@ -11,27 +11,36 @@ hero:
       text: 查看文档
       link: /laravel/laravel_start
 
+
+| 技术分类 | 技术栈 |
+|---|---|
+| 后端框架 | Laravel |
+| 后端语言 | PHP |
+| 前端框架 | React |
+| 前端语言 | TypeScript |
+| CSS 框架 | Tailwind CSS |
+| UI 组件库 | shadcn/ui |
+| 图标库 | Lucide |
+| 前端路由 | Inertia.js |
+| 数据库 | SQLite / MySQL |
+| 缓存 | Redis |
+| 队列 | Laravel Queue |
+| 身份认证 | Laravel Fortify |
+| 权限管理 | Laravel Policies / Gates |
+| API 通信 | RESTful API |
+| 构建工具 | Vite |
+| 代码格式化 | Laravel Pint / Prettier |
+| 静态分析 | Larastan / PHPStan |
+| 自动化测试 | Pest |
+| 版本控制 | Git |
+| 代码托管 | GitHub |
+| Web 服务器 | Nginx |
+| PHP 运行环境 | PHP-FPM |
+| 部署环境 | Linux |
+
 features:
   - title: Laravel
     details: 为开发者与智能代理打造的简洁技术栈。Laravel 是一个开箱即用、功能齐全的框架，让每个人都能以惊人的速度构建并发布 Web 应用程序
   - title: Nest.js
     details: 不只是一个 Node.js 框架。Nest —— 全球增长最快的 Node.js 框架之一，用于构建高效、可靠且可扩展的服务端应用程序
 ---
-
-| 类别 | 技术栈 |
-| --- | --- |
-| 核心框架 | React 19.x |
-| 渲染模式 | React Server Components（RSC） |
-| 应用框架 | Next.js App Router |
-| 开发语言 | TypeScript |
-| 样式引擎 | Tailwind CSS |
-| 组件体系 | shadcn/ui |
-| 排版系统 | shadcn/typeset |
-| 内容渲染 | Markdown / HTML 渲染 |
-| 组件变体 | class-variance-authority（cva） |
-| 类名合并 | clsx + tailwind-merge（cn） |
-| 主题机制 | CSS Variables + Tailwind 设计令牌 |
-| 包管理 | pnpm（推荐） |
-| 运行环境 | Node.js |
-| 构建工具 | Next.js / Vite（按项目选择） |
-| 部署平台 | Vercel / 自托管 Node 服务 |
