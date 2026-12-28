@@ -20,8 +20,8 @@ docs/
 │           └── system-settings.md
 │
 └── domain/
-    ├── content-management.md
-    ├── user-permission.md
+    ├── deck.md
+    ├── RBAC.md
     └── recitation.md
 ```
 
@@ -56,9 +56,9 @@ docs/
 
 # RBAC
 
-系统采用 RBAC（Role-Based Access Control）管理角色与权限，并结合资源归属规则进行授权判断。
+系统采用 RBAC（Role-Based Access Control）模型管理权限。
 
-Access Control Flow：User → Role → Permission → Resource
+通过角色 `Role` 为用户 `User` 分配操作权限 `Permission`，并结合目标资源 `Resource` 的归属关系，判断用户是否有权执行相应操作。
 
 ## 1. 角色与权限
 
