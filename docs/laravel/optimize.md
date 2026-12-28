@@ -105,9 +105,11 @@ Event需要用dispatch分发（触发），被分发后其关联的全部listene
 DeckImported::dispatch($deck);
 ```
 
-### 定义 Event
+### 定义 Event 
+Event类中通常不写具体业务逻辑，主要负责描述某件事情已经发生，并携带相关数据。
 ```php
-app/Events/DeckImported.php
+// app/Events/DeckImported.php
+
 class DeckImported
 {
     use Dispatchable, SerializesModels;
@@ -121,6 +123,7 @@ class DeckImported
 ### 定义lisener
 ```php
 // app/Listeners/SendImportNotification.php
+
 class SendImportNotification {
     public function handle(DeckImported $event): void {
         // 获取事件携带的卡组
