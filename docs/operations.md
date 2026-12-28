@@ -235,6 +235,9 @@ Accordion方式呈现
 
 自建笔记
 
+# 选卡页面
+卡组树选择器（Deck Tree Selector
+
 
 ## 规范驱动开发（SDD）
 ```text
