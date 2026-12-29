@@ -1,3 +1,18 @@
+# 页面描述注解
+本文档使用页面描述注解，帮助 AI 准确理解本文档的页面设计要求。
+
+## 1. 注解定义
+注解 | 设计要求 | 常用值 |
+|---|---|---|
+| `@Layout` | 该部分采用什么布局方式 | Grid、TwoColumn |
+| `@Component` | 该部分由哪些 UI 组件实现 | Card、Button、Accordion |
+| `@Default` | 该部分的默认状态是什么 | 展开 / 关闭、选中 / 未选中、启用 / 禁用、显示 / 隐藏 |
+| `@Action` | 该部分如何交互，以及交互后产生什么效果 | Click、Hover、Select |
+
+
+
+
+
 # RBAC
 
 系统采用 RBAC（Role-Based Access Control）模型管理权限。
