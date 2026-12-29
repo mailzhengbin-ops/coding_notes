@@ -156,7 +156,7 @@
 - 管理员特殊权限按照明确授予的管理范围执行。
 
 # 我的页面
-<!-- UI: shadcn/ui / ItemGroup -->
+@implements shadcn/ui: ItemGroup
 ItemGroup组件
 ## Profile Header
 + 头像
