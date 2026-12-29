@@ -19,6 +19,6 @@ features:
 | 技术栈 | 说明 |
 |---|---|
 | 前端 | React + TypeScript |
-| 后端 | Laravel + PHP（React Starter Kit） |
+| 后端 | Laravel PHP（React Starter Kit） |
 | UI 组件 | shadcn/ui（Tailwind CSS） |
 
