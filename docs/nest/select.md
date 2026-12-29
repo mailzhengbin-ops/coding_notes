@@ -3,7 +3,9 @@
 <!-- Layout: Card Grid -->
 <!-- Interaction: 用户点击后弹出Dialog -->
 ### 我的卡组
+> @Component(Deck Tree): ScrollArea+ Collapsible + Checkbox
 <!-- Component(Deck Tree): ScrollArea+ Collapsible + Checkbox -->
+
 ### 错题卡组
 ## 卡组仓库
 用户在此选择要抽背的卡组
