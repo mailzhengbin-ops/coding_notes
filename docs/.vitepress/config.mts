@@ -76,6 +76,10 @@ export default defineConfig({
         collapsed: false,
         items: [
           { text: '规范驱动开发', link: '/nest/nest_module' },
+          { text: 'recite', link: '/nest/recite' },
+          { text: 'select', link: '/nest/select' },
+          { text: 'Statistics', link: '/nest/statistics' },
+          { text: 'Account', link: '/nest/account' },
         ]
       }
     ],
