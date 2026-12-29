@@ -1,10 +1,9 @@
 # 选卡页面
 ## 任务
-<!-- Layout: Two-Column -->
-<!-- Interaction: 用户点击后弹出dialog -->
+<!-- Layout: Card Grid -->
+<!-- Interaction: 用户点击后弹出Dialog -->
 ### 我的卡组
-<!-- Component: Dialog(Sticky Footer) + Checkbox -->
-<!-- Interaction: 用户点击后弹出卡组树，用户可以在此勾选要背诵的卡片 -->
+<!-- Component(Deck Tree): ScrollArea+ Collapsible + Checkbox -->
 ### 错题卡组
 ## 卡组仓库
 用户在此选择要抽背的卡组
