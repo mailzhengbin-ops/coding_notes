@@ -2,7 +2,7 @@
 | 工具名 | 用途 |
 |---|---|
 | Inertia.js | 连接 Laravel 后端与 React 前端，实现单体式应用开发 |
-| Wayfinder | 将 Laravel 路由生成为类型安全的 TypeScript 路由函数 |
+| Wayfinder | 让PHP代码成为唯一的数据源，保持前后端契约同步，解决一致性问题 |
 | Fortify | 提供登录、注册、密码重置等身份认证功能 |
 | Pint | PHP 代码风格检查与自动格式化 |
 | Pest | PHP 自动化测试框架 |
