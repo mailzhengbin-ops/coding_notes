@@ -75,7 +75,7 @@ export default defineConfig({
         text: 'Agent',
         collapsed: false,
         items: [
-          { text: '规范驱动开发', link: '/spec' },
+          { text: '规范驱动开发', link: '/nest/nest_module' },
         ]
       }
     ],
