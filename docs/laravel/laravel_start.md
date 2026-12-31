@@ -8,6 +8,19 @@
 | Pest | PHP 自动化测试框架 |
 | Larastan | 基于PHPStan，Laravel的静态分析工具 |
 | Boost | 为 AI 编程助手提供 Laravel 开发上下文、文档和工具支持 |
+| shadcn/ui | 基于react的组件库，提供skill和MCP，基于TanStack Table的数据表组件 |
+
+
+# 前端工具链
+| 工具名 | 用途 |
+|---|---|
+| Inertia.js | 连接 Laravel 后端与 React 前端，实现单体式应用开发 |
+| Wayfinder | 让PHP代码成为唯一的数据源，保持前后端契约同步，解决一致性问题 |
+| Fortify | 提供登录、注册、密码重置等身份认证功能 |
+| Pint | PHP 代码风格检查与自动格式化 |
+| Pest | PHP 自动化测试框架 |
+| Larastan | 基于PHPStan，Laravel的静态分析工具 |
+| Boost | 为 AI 编程助手提供 Laravel 开发上下文、文档和工具支持 |
 
 ### 常用命令
 
